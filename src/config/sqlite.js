@@ -1,8 +1,7 @@
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite');
 
-const db = new Database(process.env.SQLITE_FILE || './products.db');
+const db = new DatabaseSync(process.env.SQLITE_FILE || './products.db');
 
-// La tabla se crea sola al iniciar la app
 db.exec(`
   CREATE TABLE IF NOT EXISTS products (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
